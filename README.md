@@ -2,8 +2,6 @@
 
 A C++ spacecraft dynamics simulator that models both translational and rotational motion using vector mathematics, force modeling, torque-based angular acceleration, and quaternion attitude integration.
 
-This project is currently being expanded to include a Raylib frontend for visualization and future AI/LLM API capabilities for interactive simulation guidance, mission analysis, and user assistance.
-
 ## Project Overview
 
 This simulator models spacecraft motion in six degrees of freedom:
