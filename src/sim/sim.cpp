@@ -3,25 +3,6 @@
 #include "sim.h"
 
 
-// design the input one physics function at a time,  mimicking the the frontend
-// if function parameter require a spacecraft attribute we will set the setterand  assign the getter as a parameter of the function
-// but these functions must have an order to them to work, first we start with R
-
-// we will use this!
-// struct SpacecraftState {
-//     Vector3    position;
-//     Quaternion orientation;
-//     float      mass;
-// };
-
-
-
-// SpacecraftState compute_state() {
-//     return {{1,2,3}, {1,0,0,0}, 120.0f};
-// }
-
-// double Thurst, Vector3, double m, Vector3 r, Vector3 v, double area, double dce
-// Matrix3 inertia, Vector3 torque,Vector3 omega, Quaternion q, double dt,  int steps
 
 std::istream& operator>>(std::istream& is, Matrix3& I){
     is >> I.m[0][0] >> I.m[1][1] >> I.m[2][2];
@@ -30,16 +11,42 @@ std::istream& operator>>(std::istream& is, Matrix3& I){
 
 
 std::istream& operator>>(std::istream& is, Vector3& v){
-    is >> v.x >> v.y >> v.z; // tells the >> operator to take in 3 numbers as input for velocity
+    is >> v.x >> v.y >> v.z; 
     return is;
 
 }
+
 
 std::istream& operator>>(std::istream& is, Quaternion& q){
     is >> q.w >> q.x >> q.y >> q.z; 
     return is; 
 }
 
+<<<<<<< HEAD
+=======
+
+struct SpacecraftState {
+
+    std::vector<Vector3> position;
+    std::vector<Quaternion> quaternion;
+    Vector3 acceleration;
+    Vector3 velocity;
+    Vector3 F_net;
+    Matrix3 inertia; 
+    Vector3 torque_vector; 
+    Vector3 omega; 
+    Vector3 unit_direction_vector;
+    Vector3 angular_acceleration;
+    Vector3 radius;
+    double mass; 
+    double Thrust; 
+    double area;
+    double dce;
+    double dt;  
+    int steps;
+
+};
+>>>>>>> 5fcf479c407c9a93c071591f33382c409b70cf50
 
 
 SpacecraftState input_R(){

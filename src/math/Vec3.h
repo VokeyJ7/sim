@@ -3,6 +3,7 @@
 #include <cmath>
 
 
+<<<<<<< HEAD
 // bad practice to use namespace std in header files can cause naming conflicts in files later
 // also .h files talk to each other, simply declare the functions and structs required in the current .h file
 // then declare the functions in the other .h file of the cpp file you want to transfer functions to, then you will
@@ -11,6 +12,8 @@
 // big idea: headers include other headers so they can borrow stuff from each other
 
 // declare the structs used in the functions you export, then declare the functions that require these structs at the bottom
+=======
+>>>>>>> 5fcf479c407c9a93c071591f33382c409b70cf50
 
 // never declare a struct or class in the cpp file and .h at the same time, you will get a cannot overload function distinguished by return type alone error
 // only declare the sturct or class in the .h file then call it however you want in the cpp file
@@ -22,14 +25,26 @@ struct Vector3 {
     double z;
 
 };
+<<<<<<< HEAD
 struct Quaternion { // 4 dimensional struct
     double w = 0.0;// angle component
     double x = 0.0;
     double y = 0.0; 
     double z = 0.0;
+=======
+
+
+struct Quaternion { 
+    double w;
+    double x;
+    double y; 
+    double z;
+>>>>>>> 5fcf479c407c9a93c071591f33382c409b70cf50
 
 
 };
+
+
 struct Matrix3{
     double m[3][3];
 };
