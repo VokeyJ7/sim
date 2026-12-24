@@ -40,27 +40,6 @@ std::istream& operator>>(std::istream& is, Quaternion& q){
     return is; 
 }
 
-struct SpacecraftState {
-    // stuff i will send to the frontend
-    std::vector<Vector3> position;
-    std::vector<Quaternion> quaternion;
-    Vector3 acceleration;
-    Vector3 velocity;
-    Vector3 F_net;
-    Matrix3 inertia; 
-    Vector3 torque_vector; 
-    Vector3 omega; 
-    Vector3 unit_direction_vector;
-    Vector3 angular_acceleration;
-    Vector3 radius;
-    double mass; 
-    double Thrust; 
-    double area;
-    double dce;
-    double dt;  
-    int steps;
-
-};
 
 
 SpacecraftState input_R(){
@@ -177,24 +156,4 @@ SpacecraftState input_R(){
 
 
 
-int main() 
-{
-    SpacecraftState state = input_R();
-    std::cout << "===================" << std::endl;
-    std::cout << "Quaternion Values" << std::endl;
-    std::cout << "===================" << std::endl;
-    for (int i = 0; i < state.quaternion.size(); i++)
-    {
-        std::cout << state.quaternion[i].w << " " << state.quaternion[i].x << " " << state.quaternion[i].y << " " << state.quaternion[i].z << std::endl;
-    }
-    std::cout << "Acceleration: " << state.acceleration.x << std::endl;
-    std::cout << "===================" << std::endl;
-    std::cout << "Position Values" << std::endl;
-    std::cout << "===================" << std::endl;
-    for (int i = 0; i < state.position.size(); i++)
-    {
-        std::cout << state.position[i].x << " " << state.position[i].y << " " << state.position[i].z << std::endl;
-    }
 
-    
-}

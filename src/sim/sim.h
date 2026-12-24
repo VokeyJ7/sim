@@ -124,6 +124,31 @@ class Spacecraft{
 
 };
 
+
+struct SpacecraftState {
+    // stuff i will send to the frontend
+    std::vector<Vector3> position;
+    std::vector<Quaternion> quaternion;
+    Vector3 acceleration;
+    Vector3 velocity;
+    Vector3 F_net;
+    Matrix3 inertia; 
+    Vector3 torque_vector; 
+    Vector3 omega; 
+    Vector3 unit_direction_vector;
+    Vector3 angular_acceleration;
+    Vector3 radius;
+    double mass; 
+    double Thrust; 
+    double area;
+    double dce;
+    double dt;  
+    int steps;
+
+};
+
+
+SpacecraftState input_R();
 std::vector<Vector3> compute_R(Vector3 v, Vector3 r, Vector3 a, double dt, int steps);
 Vector3 computeAcceleration(Vector3 F_net, double m);
 Vector3 compute_F_Net(double T, Vector3 u, double m, Vector3 r, Vector3 v, double area, double dce);

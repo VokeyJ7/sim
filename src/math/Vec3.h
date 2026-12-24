@@ -4,13 +4,17 @@
 
 
 // bad practice to use namespace std in header files can cause naming conflicts in files later
-// also .h files talk to each other, simply declare the functions and structs the functions required in the current .h file
+// also .h files talk to each other, simply declare the functions and structs required in the current .h file
 // then declare the functions in the other .h file of the cpp file you want to transfer functions to, then you will
 // be able to use functions from the 1st cpp file in the 2nd cpp file through communication bewteen .h files
 
 // big idea: headers include other headers so they can borrow stuff from each other
 
 // declare the structs used in the functions you export, then declare the functions that require these structs at the bottom
+
+// never declare a struct or class in the cpp file and .h at the same time, you will get a cannot overload function distinguished by return type alone error
+// only declare the sturct or class in the .h file then call it however you want in the cpp file
+// if you declare a struct or a class in the sending .h don't declare it in the listening/accepting .h file
 
 struct Vector3 {
     double x;
@@ -19,10 +23,10 @@ struct Vector3 {
 
 };
 struct Quaternion { // 4 dimensional struct
-    double w;// angle component
-    double x;
-    double y; 
-    double z;
+    double w = 0.0;// angle component
+    double x = 0.0;
+    double y = 0.0; 
+    double z = 0.0;
 
 
 };
